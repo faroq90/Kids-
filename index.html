@@ -1,0 +1,856 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MILANO KIDS | میلانۆ کیدز — هەولێر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #fff6e5;
+      --surface: rgba(255, 255, 255, 0.95);
+      --ink: #1b2232;
+      --muted: #4e5970;
+      --coral: #ff5a36;
+      --coral-dark: #d94322;
+      --sun: #ffd13b;
+      --sky: #38bdf8;
+      --mint: #22c55e;
+      --grape: #a855f7;
+      --border: rgba(27, 34, 50, 0.14);
+      --wa: #16a34a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Noto Sans Arabic", system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      line-height: 1.7;
+      position: relative;
+      overflow-x: hidden;
+    }
+    .fixed-bg {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(255, 209, 59, 0.45) 0%, transparent 34%),
+        radial-gradient(circle at 88% 18%, rgba(56, 189, 248, 0.35) 0%, transparent 36%),
+        radial-gradient(circle at 20% 85%, rgba(168, 85, 247, 0.22) 0%, transparent 38%),
+        radial-gradient(circle at 85% 82%, rgba(34, 197, 94, 0.25) 0%, transparent 38%),
+        var(--bg);
+    }
+    .fixed-toys {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cg fill='none' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='38' cy='42' r='16' stroke='%23ff5a36' fill='%23ffd13b'/%3E%3Cpath d='M38 58 L38 86' stroke='%23ff5a36'/%3E%3Cpolygon points='165,24 173,42 192,44 178,57 182,76 165,66 148,76 152,57 138,44 157,42' stroke='%23f59e0b' fill='%23fef08a'/%3E%3Crect x='30' y='140' width='36' height='36' rx='8' stroke='%230284c7' fill='%23bae6fd'/%3E%3Cpath d='M48 148 v20 M38 158 h20' stroke='%230284c7'/%3E%3Ccircle cx='164' cy='158' r='22' stroke='%2316a34a' fill='%23bbf7d0'/%3E%3Ccircle cx='164' cy='158' r='7' stroke='%2316a34a' fill='%23ffffff'/%3E%3Cpath d='M100 102 q12 -14 24 0 q12 14 0 26 q-12 12 -24 0 q-12 -12 0 -26z' stroke='%239333ea' fill='%23f3e8ff'/%3E%3C/g%3E%3C/svg%3E");
+      background-size: 220px 220px;
+    }
+    .wrap {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 64px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(255, 246, 229, 0.92);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 2px dashed rgba(255, 90, 54, 0.25);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.15rem;
+    }
+    .brand-chips { display: inline-flex; gap: 4px; }
+    .brand-chips span { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+    .lang-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #fff;
+      padding: 4px;
+      border-radius: 999px;
+      border: 2px solid var(--sun);
+    }
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 5px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--coral), #ff8f2b);
+      color: #fff;
+    }
+    .sticker-strip { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+    .sticker {
+      background: #fff;
+      border: 2px solid var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      box-shadow: 2px 3px 0 var(--sun);
+    }
+    .hero {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.95fr;
+      gap: 16px;
+      align-items: stretch;
+    }
+    @media (max-width: 800px) { .hero { grid-template-columns: 1fr; } }
+    .hero-main {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      padding: 26px 22px;
+      box-shadow: 6px 8px 0 rgba(255, 90, 54, 0.25);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .pill {
+      display: inline-block;
+      align-self: flex-start;
+      background: var(--sun);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 800;
+      padding: 4px 12px;
+      border-radius: 999px;
+      border: 1.5px solid var(--ink);
+    }
+    h1 {
+      margin: 12px 0 10px;
+      font-size: clamp(1.65rem, 3.8vw, 2.35rem);
+      line-height: 1.25;
+      font-weight: 800;
+    }
+    .lead { margin: 0; color: var(--muted); font-size: 0.98rem; }
+    .hero-jump {
+      margin-top: 18px;
+      display: inline-flex;
+      align-self: flex-start;
+      text-decoration: none;
+      background: var(--sky);
+      color: var(--ink);
+      border: 2px solid var(--ink);
+      border-radius: 14px;
+      padding: 10px 16px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    .hero-side {
+      background: linear-gradient(155deg, #ffe066 0%, #7dd3fc 55%, #86efac 100%);
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 6px 8px 0 rgba(56, 189, 248, 0.35);
+    }
+    .side-box {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .mini-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .stat {
+      background: rgba(255, 255, 255, 0.94);
+      border: 2px solid var(--ink);
+      border-radius: 16px;
+      padding: 11px;
+    }
+    .stat strong { display: block; font-size: 1.05rem; font-weight: 800; }
+    .stat span { font-size: 0.82rem; color: var(--muted); font-weight: 600; }
+    .section-head {
+      margin-top: 30px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .section-head h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      font-weight: 800;
+      background: #fff;
+      padding: 4px 14px;
+      border-radius: 999px;
+      border: 2px solid var(--ink);
+    }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn {
+      border: 2px solid var(--ink);
+      background: #fff;
+      color: var(--ink);
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+    .filter-btn.active { background: var(--grape); color: #fff; }
+    .grid {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 22px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 4px 5px 0 rgba(27, 34, 50, 0.14);
+    }
+    .card[hidden] { display: none; }
+    .card[data-cat="baby-wear"] { box-shadow: 4px 5px 0 var(--sky); }
+    .card[data-cat="kids-wear"] { box-shadow: 4px 5px 0 var(--coral); }
+    .card[data-cat="teen-wear"] { box-shadow: 4px 5px 0 var(--sun); }
+    .card[data-cat="sets"] { box-shadow: 4px 5px 0 var(--mint); }
+    .badge {
+      align-self: flex-start;
+      background: var(--sun);
+      color: var(--ink);
+      border: 1.5px solid var(--ink);
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+    .card h3 { margin: 8px 0 6px; font-size: 1.1rem; font-weight: 800; }
+    .card p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .card a { text-decoration: none; color: var(--coral-dark); font-weight: 800; font-size: 0.94rem; }
+    .perks {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 12px;
+    }
+    .perk {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      padding: 16px;
+    }
+    .perk strong { display: block; margin-bottom: 4px; font-weight: 800; }
+    .perk span { color: var(--muted); font-size: 0.9rem; }
+    .two-col {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 16px;
+    }
+    @media (max-width: 800px) { .two-col { grid-template-columns: 1fr; } }
+    .panel {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 5px 6px 0 rgba(255, 209, 59, 0.5);
+    }
+    .panel h2 { margin: 0 0 12px; font-size: 1.15rem; font-weight: 800; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 520px) { .form-grid { grid-template-columns: 1fr; } }
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 12px;
+      border: 2px solid var(--ink);
+      font-family: inherit;
+      font-size: 0.94rem;
+      background: #fff;
+    }
+    .full { grid-column: 1 / -1; }
+    .submit-btn {
+      margin-top: 12px;
+      width: 100%;
+      background: linear-gradient(135deg, var(--coral), #ff8f2b);
+      color: #fff;
+      border: 2px solid var(--ink);
+      padding: 12px 18px;
+      border-radius: 13px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.98rem;
+      cursor: pointer;
+      box-shadow: 3px 4px 0 var(--ink);
+    }
+    details { border-bottom: 1.5px dashed var(--border); padding: 10px 0; }
+    details:last-child { border-bottom: 0; }
+    summary { cursor: pointer; font-weight: 800; font-size: 0.95rem; list-style: none; }
+    details p { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+    .bottom-hub {
+      margin-top: 28px;
+      background: linear-gradient(135deg, #fff 0%, #fef9c3 60%, #dcfce7 100%);
+      border: 2px solid var(--ink);
+      border-radius: 26px;
+      padding: 22px 20px;
+      box-shadow: 6px 7px 0 rgba(27, 34, 50, 0.16);
+    }
+    .bottom-hub-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .bottom-hub h2 { margin: 0 0 4px; font-size: 1.2rem; font-weight: 800; }
+    .bottom-hub p { margin: 0; color: var(--muted); font-size: 0.92rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      padding: 11px 16px;
+      border-radius: 15px;
+      font-weight: 800;
+      font-size: 0.92rem;
+      border: 2px solid var(--ink);
+      transition: transform 0.14s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-wa { background: var(--wa); color: #fff; box-shadow: 3px 4px 0 var(--ink); }
+    .btn-call { background: #fff; color: var(--ink); box-shadow: 3px 4px 0 var(--sky); }
+    footer {
+      margin-top: 16px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="fixed-bg" aria-hidden="true"></div>
+  <div class="fixed-toys" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <span class="brand-chips" aria-hidden="true">
+          <span style="background:#ff5a36"></span>
+          <span style="background:#ffd13b"></span>
+          <span style="background:#38bdf8"></span>
+        </span>
+        <span id="brandName">MILANO KIDS | میلانۆ کیدز</span>
+      </div>
+      <div class="lang-bar" role="group" aria-label="Language switch">
+        <button class="lang-btn active" data-lang="ckb" type="button">کوردی</button>
+        <button class="lang-btn" data-lang="ar" type="button">العربية</button>
+        <button class="lang-btn" data-lang="fa" type="button">فارسی</button>
+        <button class="lang-btn" data-lang="tr" type="button">Türkçe</button>
+        <button class="lang-btn" data-lang="en" type="button">EN</button>
+      </div>
+    </header>
+
+    <div class="sticker-strip" aria-hidden="true">
+      <span class="sticker" id="stk1" style="background:#ffe4e6">🇹🇷 جلوبەرگی تورکی</span>
+      <span class="sticker" id="stk2" style="background:#fef9c3">📦 تەنها بە کۆ</span>
+      <span class="sticker" id="stk3" style="background:#e0f2fe">👶 0–16 ساڵ</span>
+      <span class="sticker" id="stk4" style="background:#dcfce7">📍 شەقامی ٦٠ م</span>
+    </div>
+
+    <section class="hero">
+      <div class="hero-main">
+        <span class="pill" id="pillText">هەولێر • فرۆشتنی جلوبەرگی تورکی بە کۆ</span>
+        <h1 id="heroTitle">جلوبەرگی منداڵ و مێرمنداڵ لە تەمەنی ٠ تا ١٦ ساڵ</h1>
+        <p class="lead" id="heroLead">تەنها بە کۆ (جوملە) • شەقامی ٦٠ م، نزیک نیوەستی ٩، هەولێر. بەشێک هەڵبژێرە و لە خوارەوە داواکاری بنێرە.</p>
+        <a class="hero-jump" href="#contact-bottom" id="jumpBtn">بڕۆ بۆ بەشی داواکاری و پەیوەندی ↓</a>
+      </div>
+
+      <aside class="hero-side">
+        <div class="side-box">
+          <span class="badge" id="sideBadge">تایبەتمەندی کۆگا</span>
+          <h3 id="sideTitle" style="margin:8px 0 4px;font-size:1.12rem;font-weight:800;">مۆدێلی تورکی بۆ فرۆشگاکان</h3>
+          <p id="sideDesc" style="margin:0;color:var(--muted);font-size:0.9rem;">تەنها جلوبەرگ و سێتی کۆ لە ٠ تا ١٦ ساڵ.</p>
+        </div>
+        <div class="mini-stats">
+          <div class="stat">
+            <strong id="st1Val">0–16</strong>
+            <span id="st1Lbl">تەمەن (ساڵ)</span>
+          </div>
+          <div class="stat">
+            <strong id="st2Val">5 زمان</strong>
+            <span id="st2Lbl">کوردی • عربی • فارسی • TR • EN</span>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="section-head">
+      <h2 id="catHeading">بەشەکانی جلوبەرگ</h2>
+      <div class="filters" role="tablist">
+        <button class="filter-btn active" data-filter="all" type="button" id="fAll">هەموو</button>
+        <button class="filter-btn" data-filter="baby-wear" type="button" id="fBaby">کۆرپە</button>
+        <button class="filter-btn" data-filter="kids-wear" type="button" id="fKids">منداڵان</button>
+        <button class="filter-btn" data-filter="teen-wear" type="button" id="fTeen">مێرمنداڵ</button>
+        <button class="filter-btn" data-filter="sets" type="button" id="fSets">سێتی وەرزی</button>
+      </div>
+    </div>
+
+    <section class="grid">
+      <article class="card" data-cat="baby-wear">
+        <div>
+          <span class="badge" id="b1">0–3 ساڵ</span>
+          <h3 id="c1Title">جلوبەرگی کۆرپە</h3>
+          <p id="c1Desc">سێتی نەرم و هەناسەدەری تورکی بۆ تازەلەدایکبووان و کۆرپە.</p>
+        </div>
+        <a class="wa-item" data-item="MILANO KIDS - Baby Wear (0-3)" href="https://wa.me/amlnsystem" target="_blank" rel="noopener" id="c1Link">واتساپ ←</a>
+      </article>
+      <article class="card" data-cat="kids-wear">
+        <div>
+          <span class="badge" id="b2">4–10 ساڵ</span>
+          <h3 id="c2Title">جلوبەرگی منداڵان</h3>
+          <p id="c2Desc">بلووز، پانتۆڵ و سێتی ڕۆژانەی گونجاو بۆ فرۆشتنی کۆ لە هەولێر.</p>
+        </div>
+        <a class="wa-item" data-item="MILANO KIDS - Kids Wear (4-10)" href="https://wa.me/amlnsystem" target="_blank" rel="noopener" id="c2Link">واتساپ ←</a>
+      </article>
+      <article class="card" data-cat="teen-wear">
+        <div>
+          <span class="badge" id="b3">11–16 ساڵ</span>
+          <h3 id="c3Title">جلوبەرگی مێرمنداڵ</h3>
+          <p id="c3Desc">مۆدێلی نوێی تورکی بۆ کوڕان و کچان تا تەمەنی ١٦ ساڵ.</p>
+        </div>
+        <a class="wa-item" data-item="MILANO KIDS - Teen Wear (11-16)" href="https://wa.me/amlnsystem" target="_blank" rel="noopener" id="c3Link">واتساپ ←</a>
+      </article>
+      <article class="card" data-cat="sets">
+        <div>
+          <span class="badge" id="b4">جوملە</span>
+          <h3 id="c4Title">سێت و پەکیجی وەرزی</h3>
+          <p id="c4Desc">کۆمەڵەی تێکەڵی وەرزی تایبەت بە خاوەن دوکان و پەیجەکان.</p>
+        </div>
+        <a class="wa-item" data-item="MILANO KIDS - Seasonal Wholesale Sets" href="https://wa.me/amlnsystem" target="_blank" rel="noopener" id="c4Link">واتساپ ←</a>
+      </article>
+    </section>
+
+    <section class="perks">
+      <div class="perk">
+        <strong id="p1t">تایبەت بە کۆ</strong>
+        <span id="p1d">دابینکردنی بار بە شێوەی کۆ بۆ دوکان و فرۆشگاکان.</span>
+      </div>
+      <div class="perk">
+        <strong id="p2t">ناونیشانی ڕوون</strong>
+        <span id="p2d">هەولێر – شەقامی ٦٠ م، نزیک نیوەستی ٩.</span>
+      </div>
+      <div class="perk">
+        <strong id="p3t">چوار هێڵی پەیوەندی</strong>
+        <span id="p3d">لە کۆتایی پەڕە هەر چوار ژمارەی مۆبایل و واتساپ بەردەستن.</span>
+      </div>
+    </section>
+
+    <section class="two-col">
+      <div class="panel">
+        <h2 id="formTitle">داواکاری خێرای کۆ</h2>
+        <form id="orderForm">
+          <div class="form-grid">
+            <input id="custName" type="text" required placeholder="ناو یان ناوی دوکان" />
+            <select id="custCat">
+              <option value="Baby Wear (0-3)">جلوبەرگی کۆرپە</option>
+              <option value="Kids Wear (4-10)">جلوبەرگی منداڵان</option>
+              <option value="Teen Wear (11-16)">جلوبەرگی مێرمنداڵ</option>
+              <option value="Seasonal Wholesale Sets">سێت و پەکیجی وەرزی</option>
+            </select>
+            <input class="full" id="custArea" type="text" placeholder="شار یان گەڕەک (بۆ نموونە هەولێر، دهۆک، سلێمانی...)" />
+          </div>
+          <button class="submit-btn" id="submitBtn" type="submit">واتساپ</button>
+        </form>
+      </div>
+
+      <div class="panel">
+        <h2 id="faqTitle">پرسیارە باوەکان</h2>
+        <details open>
+          <summary id="q1">ئایا فرۆشتنی تاکەکەسیتان هەیە؟</summary>
+          <p id="a1">نەخێر، کارکردن تەنها بە کۆ (جوملە)ـیە بۆ تەمەنی ٠ تا ١٦ ساڵ.</p>
+        </details>
+        <details>
+          <summary id="q2">چۆن سەردانی کۆگا بکەین؟</summary>
+          <p id="a2">ناونیشان لە هەولێر، شەقامی ٦٠ م، نزیک نیوەستی ٩؛ پێش سەردان پەیوەندی بکەن.</p>
+        </details>
+      </div>
+    </section>
+
+    <section class="bottom-hub" id="contact-bottom">
+      <div class="bottom-hub-top">
+        <div>
+          <h2 id="hubTitle">پەیوەندی و داواکاری کۆ — MILANO KIDS</h2>
+          <p id="hubDesc">هەولێر – شەقامی ٦٠ م، نزیک نیوەستی ٩</p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-wa" id="waBottomBtn" href="https://wa.me/amlnsystem" target="_blank" rel="noopener">واتساپ</a>
+          <a class="btn btn-call" href="tel:07517978093">07517978093</a>
+          <a class="btn btn-call" href="tel:07511858780">07511858780</a>
+          <a class="btn btn-call" href="tel:07511848087">07511848087</a>
+          <a class="btn btn-call" href="tel:07518809329">07518809329</a>
+        </div>
+      </div>
+
+      <footer>
+        <span id="footerLoc">هەولێر – شەقامی ٦٠ م، نزیک نیوەستی ٩ • عێراق</span>
+        <span id="footerNote">تەنها بە کۆ (٠–١٦ ساڵ)</span>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const WA_BASE = "https://wa.me/amlnsystem";
+    const i18n = {
+      ckb: {
+        dir: "rtl", lang: "ckb",
+        brand: "MILANO KIDS | میلانۆ کیدز",
+        stickers: ["🇹🇷 جلوبەرگی تورکی", "📦 تەنها بە کۆ", "👶 0–16 ساڵ", "📍 شەقامی ٦٠ م"],
+        pill: "هەولێر • فرۆشتنی جلوبەرگی تورکی بە کۆ",
+        title: "جلوبەرگی منداڵ و مێرمنداڵ لە تەمەنی ٠ تا ١٦ ساڵ",
+        lead: "تەنها بە کۆ (جوملە) • شەقامی ٦٠ م، نزیک نیوەستی ٩، هەولێر. بەشێک هەڵبژێرە و لە خوارەوە داواکاری بنێرە.",
+        jump: "بڕۆ بۆ بەشی داواکاری و پەیوەندی ↓",
+        sideBadge: "تایبەتمەندی کۆگا",
+        sideTitle: "مۆدێلی تورکی بۆ فرۆشگاکان",
+        sideDesc: "تەنها جلوبەرگ و سێتی کۆ لە ٠ تا ١٦ ساڵ.",
+        st1Val: "0–16", st1Lbl: "تەمەن (ساڵ)",
+        st2Val: "5 زمان", st2Lbl: "کوردی • عربی • فارسی • TR • EN",
+        catHeading: "بەشەکانی جلوبەرگ",
+        filters: ["هەموو", "کۆرپە", "منداڵان", "مێرمنداڵ", "سێتی وەرزی"],
+        badges: ["0–3 ساڵ", "4–10 ساڵ", "11–16 ساڵ", "جوملە"],
+        cards: [
+          ["جلوبەرگی کۆرپە", "سێتی نەرم و هەناسەدەری تورکی بۆ تازەلەدایکبووان و کۆرپە.", "واتساپ ←"],
+          ["جلوبەرگی منداڵان", "بلووز، پانتۆڵ و سێتی ڕۆژانەی گونجاو بۆ فرۆشتنی کۆ لە هەولێر.", "واتساپ ←"],
+          ["جلوبەرگی مێرمنداڵ", "مۆدێلی نوێی تورکی بۆ کوڕان و کچان تا تەمەنی ١٦ ساڵ.", "واتساپ ←"],
+          ["سێت و پەکیجی وەرزی", "کۆمەڵەی تێکەڵی وەرزی تایبەت بە خاوەن دوکان و پەیجەکان.", "واتساپ ←"]
+        ],
+        perks: [
+          ["تایبەت بە کۆ", "دابینکردنی بار بە شێوەی کۆ بۆ دوکان و فرۆشگاکان."],
+          ["ناونیشانی ڕوون", "هەولێر – شەقامی ٦٠ م، نزیک نیوەستی ٩."],
+          ["چوار هێڵی پەیوەندی", "لە کۆتایی پەڕە هەر چوار ژمارەی مۆبایل و واتساپ بەردەستن."]
+        ],
+        formTitle: "داواکاری خێرای کۆ",
+        namePh: "ناو یان ناوی دوکان",
+        areaPh: "شار یان گەڕەک لە کوردستان/عێراق",
+        submit: "واتساپ",
+        faqTitle: "پرسیارە باوەکان",
+        q1: "ئایا فرۆشتنی تاکەکەسیتان هەیە؟",
+        a1: "نەخێر، کارکردن تەنها بە کۆ (جوملە)ـیە بۆ تەمەنی ٠ تا ١٦ ساڵ.",
+        q2: "چۆن سەردانی کۆگا بکەین؟",
+        a2: "ناونیشان لە هەولێر، شەقامی ٦٠ م، نزیک نیوەستی ٩؛ پێش سەردان پەیوەندی بکەن.",
+        hubTitle: "پەیوەندی و داواکاری کۆ — MILANO KIDS",
+        hubDesc: "هەولێر – شەقامی ٦٠ م، نزیک نیوەستی ٩",
+        waBottom: "واتساپ",
+        footerLoc: "هەولێر – شەقامی ٦٠ م، نزیک نیوەستی ٩ • عێراق",
+        footerNote: "تەنها بە کۆ (٠–١٦ ساڵ)",
+        msgPrefix: "سڵاو، داواکاری کۆ MILANO KIDS: "
+      },
+      ar: {
+        dir: "rtl", lang: "ar",
+        brand: "MILANO KIDS | ميلانو كيدز",
+        stickers: ["🇹🇷 ملابس تركية", "📦 جملة فقط", "👶 0–16 سنة", "📍 شارع 60 متري"],
+        pill: "أربيل • بيع ملابس تركية بالجملة",
+        title: "ملابس أطفال ويافعين من عمر 0 إلى 16 سنة",
+        lead: "جملة فقط • أربيل، شارع 60 متري، قرب نيويستي 9. اختر القسم وأرسل الطلب في الأسفل.",
+        jump: "الانتقال إلى الطلب والتواصل ↓",
+        sideBadge: "ميزة الجملة",
+        sideTitle: "موديلات تركية للمحلات",
+        sideDesc: "ملابس وأطقم جملة فقط من 0 إلى 16 سنة.",
+        st1Val: "0–16", st1Lbl: "العمر (سنوات)",
+        st2Val: "5 لغات", st2Lbl: "كردي • عربي • فارسي • TR • EN",
+        catHeading: "أقسام الملابس",
+        filters: ["الكل", "رضع", "أطفال", "يافعين", "أطقم موسمية"],
+        badges: ["0–3 سنوات", "4–10 سنوات", "11–16 سنة", "جملة"],
+        cards: [
+          ["ملابس الرضع", "أطقم تركية ناعمة ومريحة لحديثي الولادة.", "واتساب ←"],
+          ["ملابس الأطفال", "قطع يومية مناسبة للبيع بالجملة في أربيل.", "واتساب ←"],
+          ["ملابس اليافعين", "موديلات تركية حديثة للجنسين حتى 16 سنة.", "واتساب ←"],
+          ["أطقم موسمية", "باقات جملة مختارة لأصحاب المحلات.", "واتساب ←"]
+        ],
+        perks: [
+          ["جملة فقط", "تجهيز كميات بالجملة للمتاجر."],
+          ["عنوان واضح", "أربيل – شارع 60 متري، قرب نيويستي 9."],
+          ["أربعة أرقام", "جميع الأرقام وواتساب متوفرة في الأسفل."]
+        ],
+        formTitle: "طلب جملة سريع",
+        namePh: "الاسم أو اسم المحل",
+        areaPh: "المدينة أو الحي",
+        submit: "واتساب",
+        faqTitle: "الأسئلة الشائعة",
+        q1: "هل يوجد بيع مفرد؟",
+        a1: "لا، البيع بالجملة فقط للأعمار من 0 إلى 16 سنة.",
+        q2: "كيف أصل إلى الموقع؟",
+        a2: "أربيل، شارع 60 متري، قرب نيويستي 9؛ يُفضل الاتصال قبل الزيارة.",
+        hubTitle: "التواصل وطلب الجملة — MILANO KIDS",
+        hubDesc: "أربيل – شارع 60 متري، قرب نيويستي 9",
+        waBottom: "واتساب",
+        footerLoc: "أربيل – شارع 60 متري، قرب نيويستي 9 • العراق",
+        footerNote: "جملة فقط (0–16 سنة)",
+        msgPrefix: "مرحباً، طلب جملة MILANO KIDS: "
+      },
+      fa: {
+        dir: "rtl", lang: "fa",
+        brand: "MILANO KIDS | میلانو کیدز",
+        stickers: ["🇹🇷 پوشاک ترکی", "📦 فقط عمده", "👶 ۰ تا ۱۶ سال", "📍 خیابان ۶۰ متری"],
+        pill: "اربیل • پخش عمده پوشاک ترکی",
+        title: "پوشاک کودک و نوجوان از سن ۰ تا ۱۶ سال",
+        lead: "فقط عمده • اربیل، خیابان ۶۰ متری، نزدیک نیوه‌ستی ۹. بخش موردنظر را انتخاب و پایین صفحه سفارش دهید.",
+        jump: "رفتن به بخش سفارش و تماس ↓",
+        sideBadge: "ویژگی پخش",
+        sideTitle: "مدل‌های ترکی برای فروشگاه‌ها",
+        sideDesc: "فقط پوشاک و ست عمده از ۰ تا ۱۶ سال.",
+        st1Val: "0–16", st1Lbl: "سن (سال)",
+        st2Val: "5 زبان", st2Lbl: "کوردی • عربی • فارسی • TR • EN",
+        catHeading: "بخش‌های پوشاک",
+        filters: ["همه", "نوزاد", "کودک", "نوجوان", "ست فصلی"],
+        badges: ["۰–۳ سال", "۴–۱۰ سال", "۱۱–۱۶ سال", "عمده"],
+        cards: [
+          ["پوشاک نوزاد", "ست‌های نرم و باکیفیت ترکی برای نوزادان.", "واتساپ ←"],
+          ["پوشاک کودک", "بلوز، شلوار و ست‌های روزمره مناسب پخش عمده.", "واتساپ ←"],
+          ["پوشاک نوجوان", "مدل‌های جدید ترکی برای دختر و پسر تا ۱۶ سال.", "واتساپ ←"],
+          ["ست و پکیج فصلی", "ترکیب فصلی ویژه مغازه‌داران و پیج‌ها.", "واتساپ ←"]
+        ],
+        perks: [
+          ["فروش عمده", "تامین بار به صورت عمده برای فروشگاه‌ها."],
+          ["آدرس دقیق", "اربیل – خیابان ۶۰ متری، نزدیک نیوه‌ستی ۹."],
+          ["چهار خط تماس", "در پایین صفحه هر چهار شماره و واتساپ فعال‌اند."]
+        ],
+        formTitle: "ثبت سفارش سریع عمده",
+        namePh: "نام یا نام فروشگاه",
+        areaPh: "شهر یا محله",
+        submit: "واتساپ",
+        faqTitle: "پرسش‌های پرتکرار",
+        q1: "فروش تکی دارید؟",
+        a1: "خیر، فعالیت فقط به صورت عمده برای سن ۰ تا ۱۶ سال است.",
+        q2: "نحوه مراجعه حضوری چطور است؟",
+        a2: "آدرس: اربیل، خیابان ۶۰ متری، نزدیک نیوه‌ستی ۹؛ پیش از مراجعه تماس بگیرید.",
+        hubTitle: "تماس و سفارش عمده — MILANO KIDS",
+        hubDesc: "اربیل – خیابان ۶۰ متری، نزدیک نیوه‌ستی ۹",
+        waBottom: "واتساپ",
+        footerLoc: "اربیل – خیابان ۶۰ متری، نزدیک نیوه‌ستی ۹ • عراق",
+        footerNote: "فقط عمده (۰–۱۶ سال)",
+        msgPrefix: "سلام، سفارش عمده MILANO KIDS: "
+      },
+      tr: {
+        dir: "ltr", lang: "tr",
+        brand: "MILANO KIDS",
+        stickers: ["🇹🇷 Türk Giyim", "📦 Sadece Toptan", "👶 0–16 Yaş", "📍 Erbil 60m Cad."],
+        pill: "Erbil • Türk Çocuk Giyim Toptan",
+        title: "0–16 Yaş Çocuk ve Genç Giyim Koleksiyonu",
+        lead: "Sadece toptan • Erbil, 60m Cad., Newesty 9 yakını. Kategori seçin ve alttan sipariş verin.",
+        jump: "Sipariş ve iletişim bölümüne git ↓",
+        sideBadge: "Toptan Odak",
+        sideTitle: "Mağazalar İçin Türk Modelleri",
+        sideDesc: "0–16 yaş arası toptan giyim ve sezonluk seriler.",
+        st1Val: "0–16", st1Lbl: "Yaş",
+        st2Val: "5 Dil", st2Lbl: "Kürtçe • Arapça • Farsça • TR • EN",
+        catHeading: "Giyim Bölümleri",
+        filters: ["Tümü", "Bebek", "Çocuk", "Genç", "Sezonluk"],
+        badges: ["0–3 Yaş", "4–10 Yaş", "11–16 Yaş", "Toptan"],
+        cards: [
+          ["Bebek Giyim", "Yenidoğan ve bebekler için yumuşak Türk serileri.", "WhatsApp →"],
+          ["Çocuk Giyim", "Günlük üst, alt ve mağaza serileri.", "WhatsApp →"],
+          ["Genç Giyim", "16 yaşa kadar yeni sezon Türk modelleri.", "WhatsApp →"],
+          ["Sezonluk Paketler", "Mağazalar için seçilmiş toptan seriler.", "WhatsApp →"]
+        ],
+        perks: [
+          ["Sadece Toptan", "Mağazalar ve satıcılar için toptan tedarik."],
+          ["Net Adres", "Erbil, 60m Cad., Newesty 9 yakını."],
+          ["Dört Hat", "Tüm telefon hatları ve WhatsApp altta yer alır."]
+        ],
+        formTitle: "Hızlı Toptan Talep",
+        namePh: "Ad veya mağaza adı",
+        areaPh: "Şehir veya semt",
+        submit: "WhatsApp",
+        faqTitle: "Sık Sorulanlar",
+        q1: "Perakende satış var mı?",
+        a1: "Hayır, satış yalnızca 0–16 yaş toptan şeklindedir.",
+        q2: "Nasıl ulaşabiliriz?",
+        a2: "Erbil, 60m Cad., Newesty 9 yakını; gelmeden önce arayın.",
+        hubTitle: "Toptan İletişim — MILANO KIDS",
+        hubDesc: "Erbil, 60m Cad., Newesty 9 yakını",
+        waBottom: "WhatsApp",
+        footerLoc: "Erbil, 60m Cad., Newesty 9 yakını • Irak",
+        footerNote: "Sadece Toptan (0–16 Yaş)",
+        msgPrefix: "Merhaba, MILANO KIDS toptan talebi: "
+      },
+      en: {
+        dir: "ltr", lang: "en",
+        brand: "MILANO KIDS",
+        stickers: ["🇹🇷 Turkish Wear", "📦 Wholesale Only", "👶 Ages 0–16", "📍 60m St, Erbil"],
+        pill: "Erbil • Turkish Kids Wholesale",
+        title: "Kids & Youth Clothing from Ages 0 to 16",
+        lead: "Wholesale only • Erbil, 60m St near Newesty 9. Filter a category and order at the bottom.",
+        jump: "Jump to wholesale order & contact ↓",
+        sideBadge: "Wholesale Focus",
+        sideTitle: "Turkish Lines for Shops",
+        sideDesc: "Clothing & wholesale packs only for ages 0 to 16.",
+        st1Val: "0–16", st1Lbl: "Ages (Years)",
+        st2Val: "5 Langs", st2Lbl: "Kurdish • AR • FA • TR • EN",
+        catHeading: "Clothing Lines",
+        filters: ["All", "Baby", "Kids", "Teens", "Sets"],
+        badges: ["0–3 Yrs", "4–10 Yrs", "11–16 Yrs", "Wholesale"],
+        cards: [
+          ["Baby Wear", "Soft Turkish newborn and infant sets.", "WhatsApp →"],
+          ["Kids Wear", "Everyday tops, bottoms, and shop runs.", "WhatsApp →"],
+          ["Teen Wear", "Fresh Turkish styles up to age 16.", "WhatsApp →"],
+          ["Seasonal Sets", "Curated wholesale packs for retailers.", "WhatsApp →"]
+        ],
+        perks: [
+          ["Wholesale Only", "Bulk supply tailored for stores and resellers."],
+          ["Clear Location", "Erbil, 60m St near Newesty 9."],
+          ["Four Phone Lines", "All four numbers and WhatsApp are at the bottom."]
+        ],
+        formTitle: "Quick Wholesale Inquiry",
+        namePh: "Name or shop name",
+        areaPh: "City or district",
+        submit: "WhatsApp",
+        faqTitle: "Quick FAQ",
+        q1: "Do you sell single retail pieces?",
+        a1: "No, operations are wholesale only for ages 0 to 16.",
+        q2: "How do we visit?",
+        a2: "Erbil, 60m St near Newesty 9; call ahead before visiting.",
+        hubTitle: "Wholesale Contact — MILANO KIDS",
+        hubDesc: "Erbil, 60m St near Newesty 9",
+        waBottom: "WhatsApp",
+        footerLoc: "Erbil, 60m St near Newesty 9 • Iraq",
+        footerNote: "Wholesale Only (0–16 Yrs)",
+        msgPrefix: "Hello, MILANO KIDS wholesale inquiry: "
+      }
+    };
+
+    let currentLang = "ckb";
+
+    function applyLang(lang) {
+      currentLang = lang;
+      const d = i18n[lang];
+      document.documentElement.lang = d.lang;
+      document.documentElement.dir = d.dir;
+
+      document.querySelectorAll(".lang-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const setText = (id, val) => { document.getElementById(id).textContent = val; };
+      setText("brandName", d.brand);
+      ["stk1", "stk2", "stk3", "stk4"].forEach((id, i) => setText(id, d.stickers[i]));
+      setText("pillText", d.pill);
+      setText("heroTitle", d.title);
+      setText("heroLead", d.lead);
+      setText("jumpBtn", d.jump);
+      setText("sideBadge", d.sideBadge);
+      setText("sideTitle", d.sideTitle);
+      setText("sideDesc", d.sideDesc);
+      setText("st1Val", d.st1Val);
+      setText("st1Lbl", d.st1Lbl);
+      setText("st2Val", d.st2Val);
+      setText("st2Lbl", d.st2Lbl);
+      setText("catHeading", d.catHeading);
+
+      ["fAll", "fBaby", "fKids", "fTeen", "fSets"].forEach((id, i) => setText(id, d.filters[i]));
+
+      const cards = [
+        ["b1", "c1Title", "c1Desc", "c1Link"],
+        ["b2", "c2Title", "c2Desc", "c2Link"],
+        ["b3", "c3Title", "c3Desc", "c3Link"],
+        ["b4", "c4Title", "c4Desc", "c4Link"]
+      ];
+      cards.forEach(([b, t, desc, l], i) => {
+        setText(b, d.badges[i]);
+        setText(t, d.cards[i][0]);
+        setText(desc, d.cards[i][1]);
+        setText(l, d.cards[i][2]);
+      });
+
+      [["p1t", "p1d"], ["p2t", "p2d"], ["p3t", "p3d"]].forEach(([t, desc], i) => {
+        setText(t, d.perks[i][0]);
+        setText(desc, d.perks[i][1]);
+      });
+
+      setText("formTitle", d.formTitle);
+      document.getElementById("custName").placeholder = d.namePh;
+      document.getElementById("custArea").placeholder = d.areaPh;
+      setText("submitBtn", d.submit);
+      setText("faqTitle", d.faqTitle);
+      setText("q1", d.q1);
+      setText("a1", d.a1);
+      setText("q2", d.q2);
+      setText("a2", d.a2);
+      setText("hubTitle", d.hubTitle);
+      setText("hubDesc", d.hubDesc);
+      setText("waBottomBtn", d.waBottom);
+      setText("footerLoc", d.footerLoc);
+      setText("footerNote", d.footerNote);
+
+      const opts = document.getElementById("custCat").options;
+      for (let i = 0; i < opts.length; i++) opts[i].textContent = d.cards[i][0];
+    }
+
+    document.querySelectorAll(".lang-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyLang(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const f = btn.dataset.filter;
+        document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+        document.querySelectorAll(".card").forEach(card => {
+          card.hidden = f !== "all" && card.dataset.cat !== f;
+        });
+      });
+    });
+
+    document.querySelectorAll(".wa-item").forEach(a => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        const text = encodeURIComponent(i18n[currentLang].msgPrefix + a.dataset.item);
+        window.open(`${WA_BASE}?text=${text}`, "_blank", "noopener");
+      });
+    });
+
+    document.getElementById("orderForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("custName").value.trim();
+      const cat = document.getElementById("custCat").value;
+      const area = document.getElementById("custArea").value.trim();
+      const payload = `${i18n[currentLang].msgPrefix}${cat} | ${name}${area ? " | " + area : ""}`;
+      window.open(`${WA_BASE}?text=${encodeURIComponent(payload)}`, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
